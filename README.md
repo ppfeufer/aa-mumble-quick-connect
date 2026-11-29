@@ -37,6 +37,8 @@ ______________________________________________________________________
     - [Step 4: Finalizing the Installation](#step-4-finalizing-the-installation)
 - [Permissions](#permissions)
 - [Changelog](#changelog)
+  - [2.1.3 - 2026-10-06](#213---2026-10-06)
+    - [Changed](#changed)
 - [Translation Status](#translation-status)
 - [Contributing](#contributing)
 
@@ -145,9 +147,19 @@ auth migrate
 The app comes with a default permission `aa_mumble_quick_connect | general | Can access this app` that allows
 users to view the Mumble Quick Connect page.
 
+<!-- changelog:generated:start -->
+
 ## Changelog<a name="changelog"></a>
 
-See [CHANGELOG.md](https://github.com/ppfeufer/aa-mumble-quick-connect/blob/master/CHANGELOG.md) for a list of changes.
+### [2.1.3](https://github.com/ppfeufer/aa-mumble-quick-connect/compare/v2.1.2...v2.1.3) - 2026-10-06<a name="213---2026-10-06"></a>
+
+#### Changed<a name="changed"></a>
+
+- Translations updated
+
+See the [full changelog](https://github.com/ppfeufer/aa-mumble-quick-connect/blob/master/CHANGELOG.md).
+
+<!-- changelog:generated:end -->
 
 ## Translation Status<a name="translation-status"></a>
 
