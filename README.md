@@ -37,8 +37,9 @@ ______________________________________________________________________
     - [Step 4: Finalizing the Installation](#step-4-finalizing-the-installation)
 - [Permissions](#permissions)
 - [Changelog](#changelog)
-  - [2.1.3 - 2026-10-06](#213---2026-10-06)
+  - [2.2.0 - 2026-12-07](#220---2026-12-07)
     - [Changed](#changed)
+    - [Removed](#removed)
 - [Translation Status](#translation-status)
 - [Contributing](#contributing)
 
@@ -64,7 +65,7 @@ ______________________________________________________________________
 
 | Requirement                                             | Version constraint |
 | ------------------------------------------------------- | ------------------ |
-| Python                                                  | `>=3.11,<3.15`     |
+| Python                                                  | `>=3.12,<3.15`     |
 | [Alliance Auth](https://pypi.org/project/allianceauth/) | `>=5.2,<6`         |
 
 <!-- requirements:generated:end -->
@@ -82,7 +83,7 @@ ______________________________________________________________________
 Install the app using pip:
 
 ```shell
-pip install aa-mumble-quick-connect==2.1.3
+pip install aa-mumble-quick-connect==2.2.0
 ```
 
 #### Step 2: Update Your AA Settings<a name="step-2-update-your-aa-settings"></a>
@@ -111,7 +112,7 @@ python manage.py collectstatic --noinput
 Add the app to your `conf/requirements.txt`:
 
 ```text
-aa-mumble-quick-connect==2.1.3
+aa-mumble-quick-connect==2.2.0
 ```
 
 #### Step 2: Update Your AA Settings<a name="step-2-update-your-aa-settings-1"></a>
@@ -151,11 +152,15 @@ users to view the Mumble Quick Connect page.
 
 ## Changelog<a name="changelog"></a>
 
-### [2.1.3](https://github.com/ppfeufer/aa-mumble-quick-connect/compare/v2.1.2...v2.1.3) - 2026-10-06<a name="213---2026-10-06"></a>
+### [2.2.0](https://github.com/ppfeufer/aa-mumble-quick-connect/compare/v2.1.3...v2.2.0) - 2026-12-07<a name="220---2026-12-07"></a>
 
 #### Changed<a name="changed"></a>
 
 - Translations updated
+
+#### Removed<a name="removed"></a>
+
+- Support for Python 3.11
 
 See the [full changelog](https://github.com/ppfeufer/aa-mumble-quick-connect/blob/master/CHANGELOG.md).
 
