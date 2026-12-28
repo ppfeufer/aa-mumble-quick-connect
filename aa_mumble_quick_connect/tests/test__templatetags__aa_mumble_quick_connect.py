@@ -7,15 +7,15 @@ from unittest.mock import Mock
 
 # Alliance Auth
 from allianceauth.authentication.models import User
+from allianceauth.utils.testing import NoSocketsTestCase
 
 # AA Mumble Quick Connect
 from aa_mumble_quick_connect.templatetags.aa_mumble_quick_connect import (
     aa_mumble_quick_connect_link,
 )
-from aa_mumble_quick_connect.tests import BaseTestCase
 
 
-class TestQuickConnectLinkTemplateTag(BaseTestCase):
+class TestAaMumbleQuickConnectLink(NoSocketsTestCase):
     """
     Test aa_mumble_quick_connect template tag
     """

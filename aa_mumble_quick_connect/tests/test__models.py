@@ -1,13 +1,16 @@
 # Django
 from django.conf import settings
 from django.core.exceptions import ValidationError
-from django.test import TestCase, override_settings
+from django.test import override_settings
+
+# Alliance Auth
+from allianceauth.utils.testing import NoSocketsTestCase
 
 # AA Mumble Quick Connect
 from aa_mumble_quick_connect.models import MumbleLink, Section, validate_mumble_url
 
 
-class TestSection(TestCase):
+class TestSection(NoSocketsTestCase):
     """
     Tests for the `Section` model
     """
@@ -26,7 +29,7 @@ class TestSection(TestCase):
         self.assertEqual(first=str(section), second=expected_name)
 
 
-class TestMumbleLink(TestCase):
+class TestMumbleLink(NoSocketsTestCase):
     """
     Tests for the `MumbleLink` model
     """
@@ -169,7 +172,7 @@ class TestMumbleLink(TestCase):
             mumble_link.clean()
 
     @override_settings(MUMBLE_URL="mumble.example.com")
-    def tes_save_with_invalid_url_does_not_raise_validation_error(self):
+    def test_save_with_invalid_url_does_not_raise_validation_error(self):
         """
         Test save with invalid URL does not raise ValidationError
 
