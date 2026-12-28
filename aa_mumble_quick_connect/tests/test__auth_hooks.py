@@ -6,20 +6,23 @@ Test auth_hooks
 from http import HTTPStatus
 
 # Django
-from django.test import TestCase, modify_settings
+from django.test import modify_settings
 from django.urls import reverse
 
+# Alliance Auth
+from allianceauth.tests.auth_utils import AuthUtils
+from allianceauth.utils.testing import NoSocketsTestCase
+
 # AA Mumble Quick Connect
-from aa_mumble_quick_connect.tests.utils import create_fake_user, random_id
+from aa_mumble_quick_connect.tests import random_id
 
 
-class TestHooks(TestCase):
+class TestAaMumbleQuickConnectMenuItem(NoSocketsTestCase):
     """
     Test the app hook into allianceauth
     """
 
-    @classmethod
-    def setUpClass(cls) -> None:
+    def setUp(self) -> None:
         """
         Set up groups and users
 
@@ -27,23 +30,45 @@ class TestHooks(TestCase):
         :rtype:
         """
 
-        super().setUpClass()
+        super().setUp()
 
         # User
-        cls.user_1001 = create_fake_user(
+        self.user_1001 = AuthUtils.create_member(username="Jean-Luc_Picard")
+        AuthUtils.add_main_character_2(
+            user=self.user_1001,
+            name="Jean-Luc Picard",
             character_id=random_id(),
-            character_name="Jean Luc Picard",
-            permissions=[
-                "aa_mumble_quick_connect.basic_access",
-                "mumble.access_mumble",
+            corp_id=2001,
+            corp_name="Starfleet Command",
+            corp_ticker="SFC",
+            alliance_id=3001,
+            alliance_name="United Federation of Planets",
+            disconnect_signals=True,
+        )
+        self.user_1001 = AuthUtils.add_permissions_to_user(
+            perms=[
+                AuthUtils.get_permission_by_name(
+                    perm="aa_mumble_quick_connect.basic_access"
+                ),
+                AuthUtils.get_permission_by_name(perm="mumble.access_mumble"),
             ],
+            user=self.user_1001,
         )
 
-        cls.user_1002 = create_fake_user(
-            character_id=random_id(), character_name="Wesley Crusher"
+        self.user_1002 = AuthUtils.create_member(username="Wesley_Crusher")
+        AuthUtils.add_main_character_2(
+            user=self.user_1002,
+            name="Wesley Crusher",
+            character_id=random_id(),
+            corp_id=2001,
+            corp_name="Starfleet Command",
+            corp_ticker="SFC",
+            alliance_id=3001,
+            alliance_name="United Federation of Planets",
+            disconnect_signals=True,
         )
 
-        cls.html_menu = f"""
+        self.html_menu = f"""
             <li class="d-flex flex-wrap m-2 p-2 pt-0 pb-0 mt-0 mb-0 me-0 pe-0">
                 <i class="nav-link fa-solid fa-headphones-simple fa-fw align-self-center me-3 "></i>
                 <a class="nav-link flex-fill align-self-center me-auto" href="{reverse('aa_mumble_quick_connect:index')}">
@@ -51,18 +76,6 @@ class TestHooks(TestCase):
                 </a>
             </li>
         """
-
-    def login(self, user):
-        """
-        Login a test user
-
-        :param user:
-        :type user:
-        :return:
-        :rtype:
-        """
-
-        self.client.force_login(user=user)
 
     @modify_settings(INSTALLED_APPS={"append": "allianceauth.services.modules.mumble"})
     def test_render_hook_success(self):
@@ -73,7 +86,7 @@ class TestHooks(TestCase):
         :rtype:
         """
 
-        self.login(user=self.user_1001)
+        self.client.force_login(user=self.user_1001)
 
         response = self.client.get(path=reverse(viewname="authentication:dashboard"))
 
@@ -89,7 +102,7 @@ class TestHooks(TestCase):
         :rtype:
         """
 
-        self.login(user=self.user_1002)
+        self.client.force_login(user=self.user_1002)
 
         response = self.client.get(path=reverse(viewname="authentication:dashboard"))
 
@@ -105,7 +118,7 @@ class TestHooks(TestCase):
         :rtype:
         """
 
-        self.login(user=self.user_1001)
+        self.client.force_login(user=self.user_1001)
 
         response = self.client.get(path=reverse(viewname="authentication:dashboard"))
 
