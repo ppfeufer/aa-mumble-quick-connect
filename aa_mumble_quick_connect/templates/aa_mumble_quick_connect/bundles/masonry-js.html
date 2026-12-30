@@ -1,3 +1,5 @@
-{% load sri %}
+{% load aa_mumble_quick_connect static %}
 
-{% sri_static "aa_mumble_quick_connect/libs/masonry/1.1.0/dist/masonry.min.js" %}
+{% with masonry_js="aa_mumble_quick_connect/libs/masonry/1.1.0/dist/masonry.min.js" %}
+    <script src="{% static masonry_js %}"{% mumble_quick_connect_sri masonry_js %}></script>
+{% endwith %}
