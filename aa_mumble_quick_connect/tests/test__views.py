@@ -14,7 +14,7 @@ from allianceauth.tests.auth_utils import AuthUtils
 from allianceauth.utils.testing import NoSocketsTestCase
 
 # AA Mumble Quick Connect
-from aa_mumble_quick_connect.tests import random_id
+from aa_mumble_quick_connect.tests.fixtures.randomise import random_id
 
 
 class TestMumbleQuickConnectAccess(NoSocketsTestCase):
